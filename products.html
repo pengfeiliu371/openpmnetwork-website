@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPM products</title>
+<meta name="claude:search" content="Descriptions of the OpenPM map products for the contiguous United States, 2000 to 2025: PM2.5 mass, PM2.5 chemical components and PM2.5 elements, with resolution, period, training observations and release status of each.">
+<meta name="description" content="Descriptions of the OpenPM map products for the contiguous United States, 2000 to 2025: PM2.5 mass, PM2.5 chemical components and PM2.5 elements, with resolution, period, training observations and release status of each.">
+<link rel="canonical" href="https://www.openpmnetwork.org/products.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell">
+    <a class="brand" href="index.html">OpenPM<span>Fine particle maps for the United States</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Maps</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell">
+<h1>Products</h1>
+<p class="lede">Three products are previewed on this site. All cover the contiguous United States on a common 1 km grid (NAD83 Conus Albers) for 2000–2025. The articles that describe the methods and the evaluation are in preparation, and the data sets will be released with them.</p>
+
+<h2 id="pm25">PM<sub>2.5</sub> mass</h2>
+<div class="table-wrap"><table class="facts">
+<tr><th>Quantity</th><td>24-hour mean mass concentration of PM<sub>2.5</sub> (µg m⁻³)</td></tr>
+<tr><th>Resolution and period</th><td>1 km, daily, 2000–2025</td></tr>
+<tr><th>Training observations</th><td>Regulatory monitors of the U.S. EPA Air Quality System</td></tr>
+<tr><th>Predictors</th><td>Satellite aerosol optical depth, meteorology, chemical transport model simulations, wildfire smoke information, emissions and land use</td></tr>
+<tr><th>Version shown</th><td>v0.9.0 (pre-release), national mapping run of 11 December 2026</td></tr>
+<tr><th>Preview on this site</th><td>Annual means of 2000–2025 and the mean of all years</td></tr>
+<tr><th>Status</th><td>Article in preparation</td></tr>
+</table></div>
+
+<h2 id="components">PM<sub>2.5</sub> components</h2>
+<div class="table-wrap"><table class="facts">
+<tr><th>Quantities</th><td>Sulfate, nitrate, organic carbon, elemental carbon, mineral dust and chloride (µg m⁻³)</td></tr>
+<tr><th>Resolution and period</th><td>1 km, daily, 2000–2025</td></tr>
+<tr><th>Training observations</th><td>24-hour filter measurements of the Chemical Speciation Network (CSN) and the Interagency Monitoring of Protected Visual Environments (IMPROVE) network</td></tr>
+<tr><th>Predictors</th><td>As for PM<sub>2.5</sub> mass, with the PM<sub>2.5</sub> mass estimate as an additional predictor</td></tr>
+<tr><th>Version shown</th><td>v0.9.0 (pre-release), national mapping run of 11 December 2026</td></tr>
+<tr><th>Preview on this site</th><td>Annual means of 2000–2025 and the mean of all years</td></tr>
+<tr><th>Status</th><td>Article in preparation</td></tr>
+</table></div>
+
+<h2 id="elements">PM<sub>2.5</sub> elements (OpenPM-Elements)</h2>
+<div class="table-wrap"><table class="facts">
+<tr><th>Quantities</th><td>Na, Mg, Al, Si, K, Ca, Ti, V, Cr, Fe, Ni, Cu, Zn, As, Se, Br, Rb, Sr, Zr and Pb (ng m⁻³). Manganese (Mn) belongs to the product; its maps are being revised and will be added to the preview later.</td></tr>
+<tr><th>Resolution and period</th><td>1 km, annual, 2000–2025 (Al and Cr from 2002; Mg, Rb and Zr from 2011)</td></tr>
+<tr><th>Training observations</th><td>X-ray fluorescence measurements of the IMPROVE and CSN networks. Changes in instruments, laboratories and reporting practices were harmonized before training.</td></tr>
+<tr><th>Uncertainty</th><td>Each estimate is accompanied by a 90% prediction interval (not shown in the preview)</td></tr>
+<tr><th>Version shown</th><td>OpenPM-Elements v0.6.7 (pre-release)</td></tr>
+<tr><th>Preview on this site</th><td>Annual concentrations and the mean of all available years</td></tr>
+<tr><th>Status</th><td>Article in preparation</td></tr>
+</table></div>
+
+<h2 id="reading">Reading the preview maps</h2>
+<p>Each map shows the annual mean in about twenty colour classes. The class limits are fixed for a quantity, so that the colours of different years can be compared. The mean of all years is shown on a grid of about 1 km and single years on a grid of about 4 km; the products themselves are daily or annual fields on the 1 km grid. The preview holds colour classes, not concentrations. Cells over water and outside the contiguous United States have no estimate.</p>
+<p>The estimates carry uncertainty that differs between regions, years and quantities, and is larger far from monitoring sites. The evaluation against withheld monitoring sites will be reported in the articles.</p>
+
+<h2 id="versions">Versions shown</h2>
+<p>The maps on this site are replaced when a product is revised. The version on display is named in the tables above and under the map, and the changes are listed here.</p>
+<div class="table-wrap"><table class="facts">
+<tr><th>27 December 2026</th><td>First preview. PM<sub>2.5</sub> mass v0.9.0 and components v0.9.0 (pre-release; national mapping run of 11 December 2026); elements from OpenPM-Elements v0.6.7 (pre-release), without manganese.</td></tr>
+</table></div>
+
+<h2 id="next">In preparation</h2>
+<p>Maps of wildfire smoke PM<sub>2.5</sub>, aerosol liquid water and fine particle pH are in preparation and will be added to this site later.</p>
+</main>
+<footer class="site-footer">
+  <div class="shell">
+    <p>OpenPM · Georgia Institute of Technology · Preview maps, subject to change. Not for regulatory use or health decisions.</p>
+    <p>Boundaries and place names from Natural Earth (public domain). Map library: Leaflet. This site sets no cookies and uses no analytics. <a href="about.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>
