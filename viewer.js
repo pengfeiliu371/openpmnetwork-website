@@ -9,9 +9,10 @@
     magma: { name: "Magma", colours: ["#fdebac", "#feca8d", "#fea973", "#fb8560", "#f2645c", "#df4a68", "#c23b75", "#a5317e", "#862781", "#6a1c81", "#4e117b", "#2d1161", "#140e36"] }
   };
   var RAMP = RAMPS.spectral.colours;
+  var CROWDED = { "Phoenix": 1, "Houston": 1 };   // labels left out when the whole country is shown on a small screen
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
   var $ = function (id) { return document.getElementById(id); };
-  var meta, map, overlay, current = null, seq = 0, cache = new Map(), playing = false;
+  var meta, map, overlay, goHome, current = null, seq = 0, cache = new Map(), playing = false;
   var state = { v: null, year: 2020, mean: false };
 
   function rgb(hex) { return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; }
@@ -49,7 +50,7 @@
         c.toBlob(function (blob) { resolve({ cls: cls, w: c.width, h: c.height, url: URL.createObjectURL(blob) }); }, "image/png");
       };
       img.onerror = function () { cache.delete(key); reject(new Error("This layer could not be loaded.")); };
-      img.src = "layers/" + key + ".png";
+      img.src = "layers/" + key + ".png?v=" + encodeURIComponent(meta.rendered || "");   // a new rendering gets new addresses, so no old layer is shown from a cache
     });
     cache.set(key, p);
     if (cache.size > 70) {                    // forget the oldest layer
@@ -128,7 +129,7 @@
     L.polyline(b.coast.map(flip), { pane: "lines", renderer: r, color: "#4b5766", weight: 0.9, opacity: 0.8, interactive: false }).addTo(map);
     L.polyline(b.states.map(flip), { pane: "lines", renderer: r, color: "#1f2933", weight: 0.8, opacity: 0.55, interactive: false }).addTo(map);
     b.cities.forEach(function (c, i) {
-      var icon = L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="city' + (i < 12 ? "" : " minor") + '"><i></i>' + c.name + "</div>" });
+      var icon = L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="city' + (i < 12 ? "" : " minor") + (CROWDED[c.name] ? " crowded" : "") + '"><i></i>' + c.name + "</div>" });
       L.marker([c.lat, c.lon], { icon: icon, interactive: false, keyboard: false, pane: "labels" }).addTo(map);
     });
     var go = $("goto");
@@ -145,13 +146,19 @@
       var o = document.createElement("option"); o.value = v.id; o.textContent = v.label; groups[v.group].appendChild(o);
     });
     var home = L.latLngBounds(meta.annual.bounds);
-    map = L.map("map", { zoomSnap: 0.25, zoomDelta: 0.5, minZoom: 3, maxZoom: 9.5, maxBounds: home.pad(0.35), maxBoundsViscosity: 0.8, attributionControl: true });
-    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution("Boundaries: Natural Earth · Maps: OpenPM preview");
+    map = L.map("map", { zoomControl: false, zoomSnap: 0.05, zoomDelta: 0.5, minZoom: 2.5, maxZoom: 9.5, maxBounds: home.pad(0.35), maxBoundsViscosity: 0.8, attributionControl: true });
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution("Boundaries: Natural Earth");
+    L.control.zoom({ position: "bottomleft" }).addTo(map);   // over the Pacific, where no estimate is hidden
     map.createPane("lines").style.zIndex = 450; map.getPane("lines").style.pointerEvents = "none";
     map.createPane("labels").style.zIndex = 460; map.getPane("labels").style.pointerEvents = "none";
     overlay = L.imageOverlay(BLANK, meta.annual.bounds, { interactive: false }).addTo(map);
-    map.fitBounds(home);
-    var few = function () { $("map").classList.toggle("few-labels", map.getZoom() < 5.75); }; map.on("zoomend", few); few();
+    // The whole country is fitted again when the window changes its size (a phone that is turned), as long as the reader has not moved the map. The padding on the right leaves room for the label of New York.
+    var fitting = false, atHome = true;
+    goHome = function () { fitting = true; map.invalidateSize(); map.fitBounds(home, { animate: false, paddingTopLeft: [8, 6], paddingBottomRight: [30, 6] }); fitting = false; atHome = true; };
+    map.on("movestart zoomstart", function () { if (!fitting) atHome = false; });
+    var waiting = 0; window.addEventListener("resize", function () { clearTimeout(waiting); waiting = setTimeout(function () { if (atHome) goHome(); else map.invalidateSize(); }, 200); });
+    goHome();
+    var few = function () { var z = map.getZoom(), c = $("map").classList; c.toggle("few-labels", z < 5.75); c.toggle("fewest-labels", z < 4.25); }; map.on("zoomend", few); few();
     map.on("mousemove click", point); map.on("mouseout", function () { $("readout").hidden = true; mark(0); });
 
     try { var saved = localStorage.getItem("openpm-colours"); if (saved && RAMPS[saved]) RAMP = RAMPS[saved].colours; } catch (e) {}
@@ -171,13 +178,13 @@
       cache.forEach(function (p) { p.then(function (o) { URL.revokeObjectURL(o.url); }, function () {}); }); cache.clear(); legend(); show();
     });
     $("goto").addEventListener("change", function () {
-      if (!this.value) { map.fitBounds(home); return; }
+      if (!this.value) { goHome(); return; }
       var p = this.value.split(","); map.setView([+p[0], +p[1]], 8);
     });
     Object.keys(RAMPS).forEach(function (k) { if (RAMPS[k].colours === RAMP) pal.value = k; });
     fetch("assets/basemap/basemap.json").then(function (r) { return r.json(); }).then(basemap).catch(function () {});
   }
 
-  fetch("layers/layers.json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(start)
+  fetch("layers/layers.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(start)
     .catch(function () { $("map-status").textContent = "The map layers could not be loaded. Please reload the page."; });
 })();

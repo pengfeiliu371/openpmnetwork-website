@@ -7,9 +7,9 @@
 <meta name="claude:search" content="OpenPM shows preview maps of fine particulate matter (PM2.5) over the contiguous United States for 2000 to 2025: total mass, six chemical components and 20 elements. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a blue map and a control panel.">
 <meta name="description" content="OpenPM shows preview maps of fine particulate matter (PM2.5) over the contiguous United States for 2000 to 2025: total mass, six chemical components and 20 elements. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a blue map and a control panel.">
 <link rel="canonical" href="https://www.openpmnetwork.org/">
-<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261228a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +47,11 @@
       <input type="range" id="year" min="2000" max="2025" step="1" value="2020">
       <div class="range-ends"><span id="year-min">2000</span><span id="year-max">2025</span></div>
     </div>
-    <div class="wide">
+    <div>
       <label for="goto">Go to</label>
       <select id="goto"><option value="">Contiguous United States</option></select>
     </div>
-    <div class="wide">
+    <div>
       <label for="palette">Colours</label>
       <select id="palette"></select>
     </div>
@@ -84,7 +84,7 @@
     <p>Boundaries and place names from Natural Earth (public domain). Map library: Leaflet. This site sets no cookies and uses no analytics. <a href="about.html#privacy">Privacy</a></p>
   </div>
 </footer>
-<script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="viewer.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js?v=1.9.4"></script>
+<script src="viewer.js?v=20261228a"></script>
 </body>
 </html>
