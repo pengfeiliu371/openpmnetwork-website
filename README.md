@@ -1,7 +1,7 @@
 # OpenPM website
 
 Static site of [www.openpmnetwork.org](https://www.openpmnetwork.org): preview maps of fine particulate matter (PM2.5) over the
-contiguous United States for 2000–2025 (total mass, six chemical components, 20 elements).
+contiguous United States for 2000–2025 (total mass, six chemical components, 21 elements).
 
 The repository holds the site only. It contains no data sets and no processing code. The data sets will be released with the
 peer-reviewed articles.
