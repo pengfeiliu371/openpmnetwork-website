@@ -50,7 +50,7 @@
         c.toBlob(function (blob) { resolve({ cls: cls, w: c.width, h: c.height, url: URL.createObjectURL(blob) }); }, "image/png");
       };
       img.onerror = function () { cache.delete(key); reject(new Error("This layer could not be loaded.")); };
-      img.src = "layers/" + key + ".png?v=" + encodeURIComponent(meta.rendered || "");   // a new rendering gets new addresses, so no old layer is shown from a cache
+      img.src = "layers/" + key + ".png?v=" + encodeURIComponent(v.rendered || meta.rendered || "");   // a new rendering gets new addresses, so no old layer is shown from a cache
     });
     cache.set(key, p);
     if (cache.size > 70) {                    // forget the oldest layer
@@ -68,7 +68,7 @@
       var grid = state.mean ? meta.mean : meta.annual;
       current = { cls: layer.cls, w: layer.w, h: layer.h, url: layer.url, grid: grid, v: v };
       overlay.setBounds(grid.bounds); overlay.setUrl(layer.url);
-      $("map-status").textContent = v.label + ", " + periodText() + ". Annual mean concentration, " + (state.mean ? "about 1 km" : "about 4 km") + " grid. Move the pointer over the map, or tap, to read the concentration range.";
+      $("map-status").textContent = v.label + ", " + periodText() + ". " + (v.statistic || "Annual mean concentration") + ", " + (state.mean ? "about 1 km" : "about 4 km") + " grid. Move the pointer over the map, or tap, to read the concentration range.";
       try { history.replaceState(null, "", "#" + v.id + "-" + period); } catch (e) {}
     }, function (err) { if (token === seq) $("map-status").textContent = err.message; });
   }
@@ -76,7 +76,7 @@
   function legend() {
     var v = state.v, cols = colours(v), bar = $("legend-bar"), ticks = $("legend-ticks");
     $("legend-title").textContent = v.label + " (" + v.unit + ")";
-    $("data-version").textContent = v.version ? "Data version: " + v.version + ". Layers rendered " + (meta.rendered || "") + "." : "";
+    $("data-version").textContent = v.version ? "Data version: " + v.version + ". Layers rendered " + (v.rendered || meta.rendered || "") + "." : "";
     bar.innerHTML = ""; ticks.innerHTML = "";
     cols.forEach(function (c, i) { var s = document.createElement("span"); s.style.background = css(c); s.title = rangeText(v, i + 1); bar.appendChild(s); });
     v.breaks.forEach(function (b, i) {

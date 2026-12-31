@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenPM fine particle maps</title>
-<meta name="claude:search" content="OpenPM shows preview maps of fine particulate matter (PM2.5) over the contiguous United States for 2000 to 2025: total mass, six chemical components and 21 elements. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a map and a control panel.">
-<meta name="description" content="OpenPM shows preview maps of fine particulate matter (PM2.5) over the contiguous United States for 2000 to 2025: total mass, six chemical components and 21 elements. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a map and a control panel.">
+<title>OpenPM air pollution maps</title>
+<meta name="claude:search" content="OpenPM shows preview maps of air pollution over the contiguous United States for 2000 to 2025: fine particulate matter (PM2.5) with six chemical components and 21 elements, ozone, and nitrogen dioxide. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a map and a control panel.">
+<meta name="description" content="OpenPM shows preview maps of air pollution over the contiguous United States for 2000 to 2025: fine particulate matter (PM2.5) with six chemical components and 21 elements, ozone, and nitrogen dioxide. Choose a quantity and a year, zoom and pan the map, and read the concentration class under the pointer. The page is a plain white site with a map and a control panel.">
 <link rel="canonical" href="https://www.openpmnetwork.org/">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell">
-    <a class="brand" href="index.html">OpenPM<span>Fine particle maps for the United States</span></a>
+    <a class="brand" href="index.html">OpenPM<span>Air pollution maps for the United States</span></a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html" aria-current="page">Maps</a>
       <a href="products.html">Products</a>
@@ -24,9 +24,9 @@
   </div>
 </header>
 <main id="main" class="shell">
-<h1>Fine particle maps of the contiguous United States, 2000–2025</h1>
-<p class="lede">OpenPM is a set of 1 km maps of fine particulate matter (PM<sub>2.5</sub>): total mass, six chemical components and 21 elements. The maps are estimated with machine learning models from surface monitoring networks, satellite observations, meteorology and chemical transport models.</p>
-<p class="notice"><strong>Preview.</strong> The maps below show annual means as colour classes: the mean of all years on a grid of about 1 km, single years on a grid of about 4 km. They are preliminary and may change before publication. The data sets will be released with the peer-reviewed articles. The maps are not intended for regulatory use or for health decisions about individual locations.</p>
+<h1>Air pollution maps of the contiguous United States, 2000–2025</h1>
+<p class="lede">OpenPM is a set of 1 km maps of fine particulate matter (PM<sub>2.5</sub>), with total mass, six chemical components and 21 elements, and of ozone (O<sub>3</sub>) and nitrogen dioxide (NO<sub>2</sub>). The maps are estimated with machine learning models from surface monitoring networks, satellite observations, meteorology and chemical transport models.</p>
+<p class="notice"><strong>Preview.</strong> The maps below show annual means (for ozone, summer means) as colour classes: the mean of all years on a grid of about 1 km, single years on a grid of about 4 km. They are preliminary and may change before publication. The data sets will be released with the peer-reviewed articles. The maps are not intended for regulatory use or for health decisions about individual locations.</p>
 
 <section class="viewer" aria-label="Map viewer">
   <form class="controls" id="controls" data-mean="false" onsubmit="return false">
@@ -76,6 +76,7 @@
   <div class="card"><h3>PM<sub>2.5</sub> mass</h3><p>Daily mean concentration at 1 km, 2000–2025. The preview shows annual means.</p><p><a href="products.html#pm25">About the product</a></p></div>
   <div class="card"><h3>PM<sub>2.5</sub> components</h3><p>Sulfate, nitrate, organic carbon, elemental carbon, mineral dust and chloride. Daily at 1 km, 2000–2025.</p><p><a href="products.html#components">About the product</a></p></div>
   <div class="card"><h3>PM<sub>2.5</sub> elements</h3><p>Annual concentrations of elements at 1 km, 2000–2025, among them Fe, Cu, Ni, V, Pb and Zn. Twenty-one elements are shown.</p><p><a href="products.html#elements">About the product</a></p></div>
+  <div class="card"><h3>Ozone and NO<sub>2</sub></h3><p>Daily ozone and nitrogen dioxide at 1 km, 2000–2025. The preview shows summer means of ozone and annual means of NO<sub>2</sub>.</p><p><a href="products.html#gases">About the product</a></p></div>
 </div>
 </main>
 <footer class="site-footer">
@@ -86,6 +87,6 @@
   </div>
 </footer>
 <script src="assets/vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="viewer.js?v=20261228a"></script>
+<script src="viewer.js?v=20261230a"></script>
 </body>
 </html>
